@@ -1,0 +1,272 @@
+/* Remove default spacing from the browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style the entire webpage */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffc2d9, #ffb3d1);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+}
+/* Each screen takes the full page */
+
+.screen{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:20px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:opacity .8s ease;
+
+}
+
+/* Active Screen */
+
+.screen.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+/* Main Heading */
+h1{
+    font-size:60px;
+    margin-bottom:20px;
+
+    color:#ff4d88;
+
+    text-shadow:
+    0 0 10px #ff4d88,
+    0 0 20px #ff4d88,
+    0 0 40px #ff4d88;
+}
+
+/* Sub Heading */
+
+h2{
+
+    font-size:35px;
+
+    margin-bottom:20px;
+
+}
+
+/* Small paragraph */
+
+.small{
+
+    font-size:20px;
+
+    opacity:0.9;
+
+    max-width:600px;
+
+    line-height:35px;
+
+}
+/* Buttons Container */
+
+.buttons{
+
+    display:flex;
+
+    gap:25px;
+
+    margin-top:40px;
+
+}
+
+/* Buttons */
+
+button{
+
+    background:#ff4d88;
+
+    color:white;
+
+    border:none;
+
+    padding:16px 35px;
+
+    font-size:18px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 0 20px rgba(255,77,136,.5);
+
+}
+
+/* Hover Effect */
+
+button:hover{
+
+    transform:scale(1.1);
+
+    background:#ff66a3;
+
+    box-shadow:
+    0 0 20px #ff4d88,
+    0 0 40px #ff4d88;
+
+}
+/* Glass Card */
+
+.screen{
+
+    backdrop-filter: blur(12px);
+
+}
+
+/* Card Design */
+
+.screen h1,
+.screen h2,
+.screen p,
+.screen .buttons,
+.screen button{
+
+    z-index:2;
+
+}
+
+.screen::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:80%;
+
+    max-width:700px;
+
+    height:70%;
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.2);
+
+    z-index:1;
+
+}
+/* Floating Hearts */
+
+.hearts{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-60px;
+    font-size:30px;
+    animation:floatHeart 12s linear infinite;
+    opacity:.7;
+}
+
+/* Different positions and speeds */
+
+.hearts span:nth-child(1){left:8%; animation-duration:10s;}
+.hearts span:nth-child(2){left:20%; animation-duration:12s;}
+.hearts span:nth-child(3){left:35%; animation-duration:8s;}
+.hearts span:nth-child(4){left:50%; animation-duration:14s;}
+.hearts span:nth-child(5){left:65%; animation-duration:11s;}
+.hearts span:nth-child(6){left:78%; animation-duration:9s;}
+.hearts span:nth-child(7){left:90%; animation-duration:13s;}
+.hearts span:nth-child(8){left:96%; animation-duration:10s;}
+
+@keyframes floatHeart{
+
+    0%{
+        transform:translateY(0) scale(.8);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.3);
+        opacity:0;
+    }
+
+}
+/* Welcome Animation */
+
+#screen1 h1{
+    animation:fadeDown 1.5s ease;
+}
+
+#screen1 h2{
+    animation:fadeUp 1.5s ease;
+}
+
+#screen1 .small{
+    animation:fadeUp 2s ease;
+}
+
+@keyframes fadeDown{
+
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
